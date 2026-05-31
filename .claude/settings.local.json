@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Read(//Users/macbookproidea/.npm/_cacache/content-v2/sha512/8a/**)",
+      "Bash(npm run *)"
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-premium-gradient text-cream min-h-screen;
+  background-attachment: fixed;
+}
+
+/* แถบ scroll โทนทอง */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #1a120b;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #c9a24b, #9c7a2e);
+  border-radius: 9999px;
+}
+
+@layer components {
+  /* ตัวอักษรไล่เฉดทอง */
+  .text-gold-gradient {
+    @apply bg-gold-gradient bg-clip-text text-transparent;
+  }
+
+  /* การ์ดกระจกพรีเมียมขอบทอง */
+  .premium-card {
+    @apply rounded-2xl border border-gold/30 bg-white/5 backdrop-blur-md shadow-gold;
+  }
+
+  /* ปุ่มทองมีมิติ */
+  .btn-gold {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-xl
+      bg-gold-gradient px-8 py-3.5 text-base font-semibold text-sacred-black
+      shadow-gold transition-all duration-300
+      hover:-translate-y-0.5 hover:shadow-gold-lg
+      active:translate-y-0
+      disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border
+      border-gold/40 px-5 py-2.5 text-sm font-medium text-gold-light
+      transition-colors hover:bg-gold/10;
+  }
+
+  /* เอฟเฟกต์ shimmer สำหรับ loading skeleton */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(201, 162, 75, 0.08) 25%,
+      rgba(201, 162, 75, 0.22) 50%,
+      rgba(201, 162, 75, 0.08) 75%
+    );
+    background-size: 200% 100%;
+    @apply animate-shimmer;
+  }
+}
